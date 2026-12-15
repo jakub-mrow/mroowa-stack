@@ -7,8 +7,10 @@ The agent skills I use from [tstack](https://github.com/t3dotgg/tstack) by Theo 
 | [mroowa-how](skills/mroowa-how/SKILL.md) | Explore a codebase and explain subsystem architecture, runtime flow, and ownership. |
 | [mroowa-tdd](skills/mroowa-tdd/SKILL.md) | Reproduce a bug with a focused failing test, then fix it and verify the result. |
 | [mroowa-typescript-best-practices](skills/mroowa-typescript-best-practices/SKILL.md) | Model domain contracts with TypeScript types and validate external data at boundaries. |
-| [mroowa-laziness-protocol](skills/mroowa-laziness-protocol/SKILL.md) | Prefer deletion, smaller changes, and fewer layers of complexity. |
+| [mroowa-laziness-protocol](skills/mroowa-laziness-protocol/SKILL.md) | Keep each decision in one place and make the smallest change that solves the problem. |
 | [mroowa-model-the-domain](skills/mroowa-model-the-domain/SKILL.md) | Encode state and domain rules in suitable data structures instead of scattered conditionals. |
+| [mroowa-sharpen](skills/mroowa-sharpen/SKILL.md) | Make a task deeper, not bigger: ask what an expert would do differently, then rewrite the prompt. |
+| [mroowa-reframe](skills/mroowa-reframe/SKILL.md) | Learn the expert terms for what you are building, borrow terms from neighboring fields, then rewrite your description with them. |
 | [mroowa-babysit](skills/mroowa-babysit/SKILL.md) | Watch a PR through CI and review bots with one watcher, fix real findings, and stop when it is ready to merge. |
 | [mroowa-file-pr](skills/mroowa-file-pr/SKILL.md) | File a short PR that leads with the problem, not an inventory of changes. |
 | [mroowa-leaving-pr-comments](skills/mroowa-leaving-pr-comments/SKILL.md) | Format GitHub comments an agent posts on your behalf, with a model attribution note. |
@@ -21,7 +23,6 @@ The agent skills I use from [tstack](https://github.com/t3dotgg/tstack) by Theo 
 
 All skills are MIT licensed. See [LICENSE](LICENSE).
 
-- **[pstack](https://github.com/cursor/plugins/tree/11713c683fe4add4fd403ea880580abbc9e0875f/pstack)** (v0.15.17): `how`, `tdd`, `typescript-best-practices`, `laziness-protocol`, `model-the-domain`, `teach`, `interrogate`. `teach` and `interrogate` are trimmed to use a single agent. The TypeScript skill doesn't depend on other skills.
-- **[tstack](https://github.com/t3dotgg/tstack/tree/7de017b3fc9d50c03cf3ecb98fb71e0ca65a78bd/skills)**: `babysit`, `file-pr`, `leaving-pr-comments`. They are unchanged apart from the prefix. Install all three together. Outside T3 Code, `babysit` needs `python3` and an authenticated `gh`.
-- **[tstack](https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills)**: `sol-loop`. Unchanged apart from the prefix and description. Needs a way to run GPT Sol as a subagent: `delegate_task` in T3 Code, or a Sol subagent in your harness. It does not substitute another model.
+- **[pstack](https://github.com/cursor/plugins/tree/f99500fad55ea7f3fd1e54fc392364c0762321bc/pstack)** (v0.15.51): `how`, `tdd`, `typescript-best-practices`, `laziness-protocol`, `model-the-domain`, `sharpen`, `reframe`, `teach`, `interrogate`. `teach` and `interrogate` are trimmed to use a single agent. The TypeScript skill doesn't depend on other skills. `sharpen` and `reframe` run only when you type them.
+- **[tstack](https://github.com/t3dotgg/tstack/tree/b4260d887cf22bd26617cdf86847138577d46414/skills)**: `babysit`, `file-pr`, `leaving-pr-comments`, `sol-loop`. Unchanged apart from the prefix, the `sol-loop` description, and a note in `file-pr` to link PRs opened through the REST fallback. Install the first three together. Outside T3 Code, `babysit` needs `python3` and an authenticated `gh`. `sol-loop` needs a way to run GPT Sol as a subagent: `delegate_task` in T3 Code, or a Sol subagent in your harness. It does not substitute another model.
 - **[security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/skills/security-audit)** by Cloudflare: `security-audit`. Adds the `low` and `medium` audit levels; `full` is the original workflow.
